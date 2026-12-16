@@ -1,0 +1,46 @@
+/* Hallmark · shape: single-page · genre: modern-minimal · theme: custom · job: join · idea: "Скісна риска PRJ/CTR — знак вибору" · vibe: "білий простір, синя риска, рішучий рядковий гротеск"
+ * paper: #FFFFFF · accent: #3548FE · display: Fixel Display · body: Fixel Text · hero: H1 рядковими + два входи через синю «/» + синій скошений клин із консультацією · nav: біла закріплена з кнопкою «Консультація» · footer: білий, групи посилань · imagery: client photos (proof), інакше типографіка · signature: синя скісна риска ділить кожен вибір
+ * surface: absolute white · axes: light/grotesk-sans/chromatic-blue · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E3 S4 R4 V4 · weakest: E, motion limited to five CSS effects by design (no libraries). */
+/* Hallmark · waive 7b · tokens.css --color-bg · белий фон і білий текст на синьому закріплені затвердженою концепцією (палітра бренду Projector: білий, чорний, #3548FE) · design/concept.md важливіший за рефлекс */
+/* Hallmark · waive 23 · home.css .wedge::before, .contact__wedge::before · синій скошений клин на початку і в кінці сторінки — оголошений signature концепції (posture: committed) */
+/* Hallmark · waive 59 · index.astro · одинадцять блоків (hero, дев'ять змістових, contact) затверджені ux/demo-home.md і concept.md; футер окремо */
+/* Hallmark · answered F4 · одна головна дія «Консультація» у двох кольорових виконаннях: синя на білому, біла на синьому клині й на чорному полі; той самий розмір, текст і поведінка */
+/* Hallmark · answered F25 · список «з досвідом» на телефоні доступний через вкладки рівнів (role=tablist), а не прихований */
+/* Client design tokens from design/concept.md (veon-concept colors, fonts). */
+@font-face { font-family: "Fixel Display"; font-weight: 400; font-style: normal; font-display: swap; src: url("../assets/fonts/FixelDisplay-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Fixel Display"; font-weight: 600; font-style: normal; font-display: swap; src: url("../assets/fonts/FixelDisplay-SemiBold.woff2") format("woff2"); }
+@font-face { font-family: "Fixel Display"; font-weight: 700; font-style: normal; font-display: swap; src: url("../assets/fonts/FixelDisplay-Bold.woff2") format("woff2"); }
+@font-face { font-family: "Fixel Text"; font-weight: 400; font-style: normal; font-display: swap; src: url("../assets/fonts/FixelText-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Fixel Text"; font-weight: 600; font-style: normal; font-display: swap; src: url("../assets/fonts/FixelText-SemiBold.woff2") format("woff2"); }
+:root {
+  --color-bg: #FFFFFF;
+  --color-text: #111114;
+  --color-accent: #3548FE;
+  --color-surface: #F1F1F4;
+  --color-muted: #5E5E6B;
+  --color-on-accent: #FFFFFF;
+  --color-accent-ink: #FFFFFF;
+  --font-display: "Fixel Display", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Fixel Text", "Segoe UI", system-ui, sans-serif;
+  --radius: 2px;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 500ms;
+  /* type: four display sizes + text 18 / small 15 */
+  --fs-d1: clamp(2.375rem, 1.2rem + 5.6vw, 6rem);
+  --fs-d2: clamp(2.25rem, 1rem + 3.6vw, 4.5rem);
+  --fs-d3: clamp(1.75rem, 1.1rem + 2.2vw, 2.75rem);
+  --fs-d4: clamp(1.375rem, 1.1rem + .8vw, 1.75rem);
+  --fs-text: 1.125rem;
+  --fs-small: .9375rem;
+  /* spacing rhythm 8 / 16 / 24 / 40 / 64 / 104 / 168 */
+  --s1: .5rem; --s2: 1rem; --s3: 1.5rem; --s4: 2.5rem; --s5: 4rem;
+  --s6: clamp(4rem, 2.4rem + 6vw, 6.5rem);
+  --s7: clamp(5rem, 2rem + 10vw, 10.5rem);
+  --space: 1.25rem;
+  --container: 82rem;
+  --header-h: 4rem;
+  --tap: 3.25rem;
+}
+@media (min-width: 48em) { :root { --space: 2.5rem; } }
+@media (min-width: 70em) { :root { --space: 4rem; --header-h: 5rem; } }

@@ -1,0 +1,273 @@
+---
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import FutureLink from "../components/FutureLink.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import "../styles/home.css";
+import fontDisplay from "../assets/fonts/FixelDisplay-SemiBold.woff2?url";
+import fontText from "../assets/fonts/FixelText-Regular.woff2?url";
+import { TG, PHONE, PHONE_HREF, EMAIL, MAIL_TEAMS, NOTE, SOCIALS } from "../data/site";
+
+const H1 = "Projector — онлайн-інститут креативних і tech-професій";
+const description = "Курси дизайну, маркетингу, менеджменту, AI та MilTech онлайн: з нуля або для досвідчених. Відбір, реальні проєкти, 400 кураторів. Консультація в Telegram.";
+
+const zero = [
+  { n: "UI/UX Design Beginning", u: "Основи UI/UX-дизайну" },
+  { n: "Graphic Design Beginning", u: "Основи графічного дизайну" },
+  { n: "Copywriting Beginning", u: "Основи копірайтингу" },
+  { n: "Business Analysis Beginning", u: "Основи бізнес-аналізу" },
+];
+const exp = [
+  { n: "Product Design", u: "Продуктовий дизайн" },
+  { n: "Growth Design", u: "Дизайн зростання продукту" },
+  { n: "Becoming a CPO", u: "Шлях до ролі CPO" },
+  { n: "Design Systems with Francesco Cutolo", u: "Дизайн-системи з Франческо Кутоло", en: true },
+];
+const faculties = [
+  ["MilTech", "технології для оборони та безпеки"],
+  ["AI Lab", "штучний інтелект у роботі та продуктах"],
+  ["C-level", "стратегія і лідерство для керівників"],
+  ["Interface Design", "UI/UX та продуктовий дизайн"],
+  ["Graphics", "графіка, ілюстрація, моушн"],
+  ["Marketing", "маркетинг і комунікації"],
+  ["Management", "керування продуктами, проєктами й командами"],
+  ["Visual arts", "візуальне мистецтво"],
+  ["Humanitarium", "гуманітарні напрямки"],
+];
+const starts = [
+  { d: "3", u: "міс", n: "Illustration Beginning", t: "Ілюстрація з нуля" },
+  { d: "3", u: "міс", n: "Motion Design Beginning", t: "Моушн-дизайн з нуля" },
+  { d: "12", u: "тижнів", n: "AI Creator Beginning", t: "AI-креатор з нуля" },
+  { d: "3", u: "міс", n: "Product Design", t: "Продуктовий дизайн" },
+  { d: "2", u: "міс", n: "Becoming a CPO", t: "Шлях до ролі CPO" },
+  { d: "3", u: "міс", n: "Operations Management", t: "Операційний менеджмент" },
+];
+const principles = [
+  ["Важко, але круто", "Складні завдання і високі очікування — так формується професіонал."],
+  ["Дотримуємося культу практики", "Вчимося на справжніх задачах, а не на вправах заради вправ."],
+  ["Допомагаємо опанувати професію", "Від першого кроку до першої роботи чи нового рівня в професії."],
+  ["Проводимо відбір студентів при вступі", "Сильна група — це ті, хто справді готовий працювати."],
+  ["Залучаємо спеціалістів, яким не байдуже", "Куратори і викладачі — практики, які діляться досвідом."],
+  ["Реальні проєкти для бізнесу та країни", "Студенти працюють над задачами для українських компаній і держави."],
+];
+const stories = [
+  ["Іван Алцибєєв", "запустив у світ Reface"],
+  ["Віка Москофіді та Даня Нестеревич", "золото на Young Lions 2021"],
+  ["Саша Савсуненко", "підкорює лондонський офіс Facebook"],
+  ["Оля Кузовкіна та Аліна Борисова", "створили айдентику для Молодого театру"],
+];
+const eco = [
+  ["Бібліотека", "відеолекції та конференції за підпискою — 208 ₴/міс"],
+  ["Менторство", "платформа, де практики допомагають рости в професії"],
+  ["LEZO", "кар'єрний сервіс Projector"],
+  ["База знань «Ревізія»", "матеріали й практики для самостійного навчання"],
+  ["Медіа", "Projector Publishing, Telegraf.Design, Tregub Design Magazine"],
+];
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  name: "Projector",
+  description,
+  sameAs: SOCIALS.map((s) => s.href),
+  contactPoint: [{ "@type": "ContactPoint", contactType: "consultation", telephone: "+380970159272", email: EMAIL, availableLanguage: "uk" }],
+};
+---
+<Base lang="uk" title={H1} description={description}>
+  <Fragment slot="head">
+    <link rel="preload" href={fontDisplay} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fontText} as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </Fragment>
+  <Header slot="header" />
+
+  <Section id="hero" rec="W-R001,W-R002,W-R009,W-R010,SEO-R001,SEO-R002,G-R006" class="hero">
+    <div class="container hero__top">
+      <h1>{H1}</h1>
+      <div class="entries" role="group" aria-label="З чого почати">
+        <a class="entry" href="#paths" data-path="zero"><span class="entry__t"><span class="arr" aria-hidden="true">↳</span> починаю з нуля</span><span class="entry__d">курси для початківців, 2–5 місяців</span></a>
+        <span class="slash" aria-hidden="true"></span>
+        <a class="entry" href="#paths" data-path="exp"><span class="entry__t"><span class="arr" aria-hidden="true">↳</span> вже працюю у професії</span><span class="entry__d">курси, професіуми та інтенсиви</span></a>
+      </div>
+    </div>
+    <div class="wedge">
+      <div class="wedge__in container">
+        <p class="wedge__slogan">освічені — значить вільні</p>
+        <div class="wedge__cta">
+          <a class="btn btn--white" href={TG} target="_blank" rel="noopener">Консультація в Telegram <span class="arr" aria-hidden="true">↳</span></a>
+          <p>вартість і графік — в одному повідомленні</p>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="paths" rec="W-R006" class="sec paths" label="Курси за рівнем">
+    <div class="container">
+      <h2 class="sec-title" data-reveal>Оберіть свій рівень</h2>
+      <div class="tabs" role="tablist" aria-label="Рівень" data-tabs>
+        <button class="tab" role="tab" type="button" id="tab-zero" aria-controls="path-zero" aria-selected="true" data-path="zero">з нуля</button>
+        <button class="tab" role="tab" type="button" id="tab-exp" aria-controls="path-exp" aria-selected="false" tabindex="-1" data-path="exp">з досвідом</button>
+      </div>
+      <div class="paths__grid">
+        <div class="path" id="path-zero" role="tabpanel" aria-labelledby="tab-zero" data-active="true" data-reveal>
+          <h3 class="path__h">з нуля <span>2–5 місяців</span></h3>
+          <ul class="course-list">
+            {zero.map((c) => <li><FutureLink class="course" note={NOTE}><span class="course__n">{c.n}</span><span class="course__u">{c.u}</span></FutureLink></li>)}
+          </ul>
+          <FutureLink class="more" note={NOTE}><span class="arr" aria-hidden="true">↳</span> усі курси з нуля</FutureLink>
+        </div>
+        <div class="path__line" aria-hidden="true"></div>
+        <div class="path" id="path-exp" role="tabpanel" aria-labelledby="tab-exp" data-active="false" data-reveal style="--reveal-delay:120ms">
+          <h3 class="path__h">з досвідом <span>курси, професіуми, інтенсиви</span></h3>
+          <ul class="course-list">
+            {exp.map((c) => <li><FutureLink class="course" note={NOTE}><span class="course__n">{c.n}{c.en && <em class="tag-en">EN</em>}</span><span class="course__u">{c.u}</span></FutureLink></li>)}
+          </ul>
+          <FutureLink class="more" note={NOTE}><span class="arr" aria-hidden="true">↳</span> усі курси для досвідчених</FutureLink>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="faculties" class="sec faculties" label="Факультети">
+    <div class="container">
+      <h2 class="sec-title" data-reveal>Дев'ять факультетів</h2>
+      <ul class="fac-list" data-fac>
+        {faculties.map(([n, d], i) => (
+          <li class="fac" data-desc={d}>
+            <FutureLink class="fac__n" note={NOTE}>{n}</FutureLink><span class="fac__slash" aria-hidden="true">/</span>
+            <span class="fac__d"><span>{d}</span></span>
+          </li>
+        ))}
+      </ul>
+      <p class="fac-note" data-fac-note>Наведіть на назву — побачите, чого там вчать.</p>
+    </div>
+  </Section>
+
+  <Section id="starts" rec="W-R002,W-R003,W-R006" class="sec starts" label="Курси з відкритим набором">
+    <div class="container">
+      <div class="starts__head">
+        <h2 class="sec-title" data-reveal>Курси з відкритим набором</h2>
+        <p class="lead" data-reveal>Актуальні дати старту й вартість називає консультант — одним повідомленням у Telegram.</p>
+      </div>
+      <ol class="sched">
+        <li class="sched__row sched__row--head" aria-hidden="true"><span>тривалість</span><span>курс</span><span>формат</span></li>
+        {starts.map((s, i) => (
+          <li class="sched__row" data-reveal style={`--reveal-delay:${i * 60}ms`}>
+            <span class="sched__d"><b>{s.d}</b> {s.u}</span>
+            <FutureLink class="sched__c" note={NOTE}><span class="sched__t">{s.t}</span><span class="sched__n">{s.n}</span></FutureLink>
+            <span class="sched__f">курс · онлайн</span>
+          </li>
+        ))}
+      </ol>
+      <div class="starts__foot">
+        <p>вартість — у консультанта</p>
+        <a class="btn btn--accent" href={TG} target="_blank" rel="noopener">Консультація <span class="arr" aria-hidden="true">↳</span></a>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="formats" class="sec formats" label="Формати навчання">
+    <div class="container">
+      <h2 class="sec-title" data-reveal>Від двох годин до п'яти місяців</h2>
+      <div class="axis" data-reveal>
+        <div class="axis__row" style="--from:0%;--to:25%">
+          <div class="axis__label"><h3>Відеокурси</h3><p>2–13 годин, у власному темпі</p></div>
+          <div class="axis__track"><span class="axis__bar"></span></div>
+        </div>
+        <div class="axis__row" style="--from:48%;--to:55%">
+          <div class="axis__label"><h3>Інтенсиви</h3><p>3–5 днів</p></div>
+          <div class="axis__track"><span class="axis__bar"></span></div>
+        </div>
+        <div class="axis__row" style="--from:78%;--to:100%">
+          <div class="axis__label"><h3>Курси</h3><p>близько 1–5 місяців</p></div>
+          <div class="axis__track"><span class="axis__bar"></span></div>
+        </div>
+        <div class="axis__scale" aria-hidden="true"><span>2 години</span><span>3 дні</span><span>1 місяць</span><span>5 місяців</span></div>
+      </div>
+      <div class="formats__extra">
+        <div data-reveal><h3>Професіуми</h3><p>кар'єрні програми</p></div>
+        <div data-reveal style="--reveal-delay:80ms"><h3>Бібліотека</h3><p>208 ₴/міс, оплата щорічно</p></div>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="approach" rec="W-R007" class="sec approach" label="Чому Projector">
+    <div class="container">
+      <h2 class="sec-title" data-reveal>Чому Projector</h2>
+      <ol class="principles">
+        {principles.map(([t, d], i) => (
+          <li class="pr" data-reveal style={`--reveal-delay:${(i % 2) * 80}ms`}>
+            <span class="pr__n">0{i + 1} <span aria-hidden="true">⁄</span></span>
+            <h3>{t}</h3>
+            <p>{d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </Section>
+
+  <Section id="proof" rec="W-R004,W-R007,S-R010" class="proof" label="Результати">
+    <div class="container">
+      <h2 class="sec-title" data-reveal>Результати</h2>
+      <p class="proof__big" data-reveal><span class="nw"><b>20&nbsp;000</b> студентів</span> <i aria-hidden="true">/</i> <span class="nw"><b>400</b> кураторів</span> <i aria-hidden="true">/</i> <b>1&nbsp;400+</b> проєктів для українських компаній</p>
+      <div class="proof__cols">
+        <div>
+          <h3 class="proof__h">Випускники</h3>
+          <ul class="stories">
+            {stories.map(([n, r]) => <li><strong>{n}</strong><span>{r}</span></li>)}
+          </ul>
+        </div>
+        <div>
+          <h3 class="proof__h">Projector Foundation</h3>
+          <p class="foundation"><b>684</b> жінки отримали стипендії. Понад <b>9 млн грн</b> зібрано для ЗСУ та Projector Foundation.</p>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="teams" rec="W-R005" class="teams" label="Навчання для команд">
+    <div class="container teams__grid">
+      <div>
+        <h2 class="sec-title" data-reveal>Навчання для команд</h2>
+        <p class="lead" data-reveal>Корпоративні програми та тренінги для розвитку команд. Понад 1&nbsp;400 проєктів для українських компаній — досвід роботи з бізнесом уже є.</p>
+      </div>
+      <div class="teams__act" data-reveal>
+        <a class="btn btn--white" href={MAIL_TEAMS}>Написати на {EMAIL} <span class="arr" aria-hidden="true">↳</span></a>
+        <a class="teams__tel" href={PHONE_HREF}>Телефон: {PHONE}</a>
+        <FutureLink class="more more--light" note={NOTE}><span class="arr" aria-hidden="true">↳</span> детальніше про навчання команд</FutureLink>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="ecosystem" rec="W-R008" class="sec ecosystem" label="Екосистема">
+    <div class="container">
+      <h2 class="sec-title" data-reveal>Екосистема Projector</h2>
+      <ul class="eco">
+        {eco.map(([n, d], i) => (
+          <li data-reveal style={`--reveal-delay:${i * 50}ms`}><FutureLink class="eco__row" note={NOTE}><span class="eco__n">{n}</span><span class="eco__d">{d}</span></FutureLink></li>
+        ))}
+      </ul>
+    </div>
+  </Section>
+
+  <Section id="contact" rec="W-R002,S-R009,M-R006" class="contact" label="Консультація">
+    <div class="contact__wedge">
+      <div class="container contact__in">
+        <h2 class="contact__h">Консультація</h2>
+        <p class="contact__p">Напишіть у Telegram — вартість, графік і умови вступу в одному повідомленні.</p>
+        <a class="btn btn--white" href={TG} target="_blank" rel="noopener">Консультація в Telegram <span class="arr" aria-hidden="true">↳</span></a>
+        <ul class="contact__links">
+          <li><a href={PHONE_HREF}>{PHONE}</a></li>
+          <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+        </ul>
+        <ul class="contact__soc" aria-label="Соцмережі">
+          {SOCIALS.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.name}</a></li>)}
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <Footer slot="footer" />
+  <a class="sticky-cta btn btn--accent" href={TG} target="_blank" rel="noopener" data-sticky data-rec="W-R002,W-R009" tabindex="-1" aria-hidden="true">Консультація</a>
+  <script src="../scripts/home.ts"></script>
+</Base>

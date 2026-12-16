@@ -1,0 +1,35 @@
+---
+import FutureLink from "./FutureLink.astro";
+import logo from "../assets/logo.svg?url";
+import { TG, PHONE, PHONE_HREF, EMAIL, SOCIALS, NOTE } from "../data/site";
+const groups = [
+  { t: "Навчання", items: ["Усі курси", "Факультети", "Бібліотека", "Менторство", "LEZO — кар'єрний сервіс", "База знань «Ревізія»"] },
+  { t: "Projector", items: ["Про нас", "Projector Foundation", "Військовим і ветеранам", "Оферта та політики"] },
+  { t: "Медіа", items: ["Projector Publishing", "Telegraf.Design", "Tregub Design Magazine"] },
+];
+---
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="logo logo--footer" href="#top" aria-label="Projector — на початок сторінки"><img src={logo} width="424" height="55" alt="Projector" /></a>
+      <p class="footer-line">освічені — значить вільні</p>
+      <ul class="footer-contacts">
+        <li><a href={TG} target="_blank" rel="noopener">Telegram</a></li>
+        <li><a href={PHONE_HREF}>{PHONE}</a></li>
+        <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+      </ul>
+      <ul class="footer-contacts footer-contacts--soc" aria-label="Соцмережі">
+        {SOCIALS.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.name}</a></li>)}
+      </ul>
+    </div>
+    {groups.map((g) => (
+      <div class="footer-group">
+        <h2 class="footer-h">{g.t}</h2>
+        <ul>{g.items.map((i) => <li><FutureLink note={NOTE}>{i}</FutureLink></li>)}</ul>
+      </div>
+    ))}
+  </div>
+  <div class="container footer-legal">
+    <p>© ФОП Трегуб О.Б. (2015–2026), ТОВ «ПРОДЖЕКТОР СКУЛ» (2020–2026), ТОВ «ПРОДЖЕКТОР ІНСТИТУТ» (2025–2026)</p>
+  </div>
+</footer>

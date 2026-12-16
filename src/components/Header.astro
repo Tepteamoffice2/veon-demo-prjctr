@@ -1,0 +1,26 @@
+---
+import FutureLink from "./FutureLink.astro";
+import logo from "../assets/logo.svg?url";
+import { NAV, TG, PHONE, PHONE_HREF, NOTE } from "../data/site";
+---
+<header class="site-header" data-header>
+  <div class="container header-row">
+    <a class="logo" href="#top" aria-label="Projector — на початок сторінки"><img src={logo} width="424" height="55" alt="Projector" /></a>
+    <nav class="nav" id="nav" aria-label="Основна навігація">
+      <ul class="nav__list">
+        {NAV.map((n) => <li><a class="nav__link" href={`#${n.id}`} data-nav={n.id}><span class="nav__arrow" aria-hidden="true">↳</span>{n.label}</a></li>)}
+        <li class="nav__only-mobile"><a class="nav__link" href="#contact" data-nav="contact"><span class="nav__arrow" aria-hidden="true">↳</span>Контакти</a></li>
+      </ul>
+      <div class="nav__extra">
+        <a class="btn btn--accent" href={TG} target="_blank" rel="noopener">Консультація в Telegram</a>
+        <a class="nav__tel" href={PHONE_HREF}>{PHONE}</a>
+        <FutureLink class="login" note={NOTE}>Увійти</FutureLink>
+      </div>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn--accent btn--sm" href={TG} target="_blank" rel="noopener" data-rec="W-R002">Консультація</a>
+      <FutureLink class="login login--desk" note={NOTE}>Увійти</FutureLink>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Меню"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
